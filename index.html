@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estúdio de Animação 2D: Desenhando à Mão!</title>
+    <!-- Inclui o Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3ff; /* Fundo suave */
+        }
+        .module-header {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .module-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+            padding: 0 1rem;
+        }
+        .module-content.active {
+            max-height: 1000px; /* Valor alto para transição suave */
+            padding: 1rem;
+        }
+        .step-card {
+            background-color: #ffffff;
+            border-left: 5px solid #6d28d9; /* Roxo vibrante */
+        }
+        .step-number {
+            background-color: #6d28d9;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <header class="text-center mb-8 p-4 bg-purple-600 text-white rounded-xl shadow-lg">
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-1">🎬 Estúdio de Animação 2D</h1>
+        <p class="text-lg sm:text-xl font-medium">Transforme seus Desenhos Manuais em Desenhos Animados!</p>
+    </header>
+
+    <div id="animation-lesson" class="max-w-4xl mx-auto space-y-6">
+
+        <!-- Módulo 1: Introdução e O Público Alvo -->
+        <div class="bg-white p-4 rounded-xl shadow-md">
+            <div class="module-header flex justify-between items-center bg-purple-100 p-4 rounded-lg" onclick="toggleModule(1)">
+                <h2 class="text-xl sm:text-2xl font-bold text-purple-700">1. A Ideia: Para Quem Você Desenha?</h2>
+                <span id="icon-1" class="text-2xl text-purple-700 transition-transform transform">+</span>
+            </div>
+            <div id="content-1" class="module-content">
+                <div class="space-y-4">
+                    <p class="text-gray-700 mt-2">Você quer criar para o público infantil (como 3 a 7 anos)? Isso é divertido! Seus personagens devem ser **simples, amigáveis** e ter **cores fortes** para atrair a atenção!</p>
+                    
+                    <h3 class="font-semibold text-lg text-purple-600">Dica do Animador:</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-1 text-sm text-gray-600">
+                        <li>**Cores:** Use no máximo 3 cores principais por personagem.</li>
+                        <li>**Formas:** Use formas básicas (círculos, quadrados) para os corpos.</li>
+                        <li>**Emoções:** Exagere nas expressões faciais!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo 2: O Roteiro Mágico -->
+        <div class="bg-white p-4 rounded-xl shadow-md">
+            <div class="module-header flex justify-between items-center bg-purple-100 p-4 rounded-lg" onclick="toggleModule(2)">
+                <h2 class="text-xl sm:text-2xl font-bold text-purple-700">2. Mágica do Movimento: Roteiro e Storyboard</h2>
+                <span id="icon-2" class="text-2xl text-purple-700 transition-transform transform">+</span>
+            </div>
+            <div id="content-2" class="module-content">
+                <div class="space-y-4">
+                    
+                    <div class="step-card p-3 my-3">
+                        <span class="step-number">PASSO A</span>
+                        <h4 class="font-bold text-purple-800 mt-2">Roteiro (A História):</h4>
+                        <p class="text-sm text-gray-700">Escreva apenas o que é essencial. Para crianças, a história deve ser **curta** e ter **uma única ação principal** (ex: O coelho quer pegar a cenoura).</p>
+                        <p class="text-xs text-gray-500 mt-1">Ex: O Coelhinho Pulo vê a cenoura, corre até ela, tropeça, e a come feliz.</p>
+                    </div>
+
+                    <div class="step-card p-3">
+                        <span class="step-number">PASSO B</span>
+                        <h4 class="font-bold text-purple-800 mt-2">Storyboard (O Mapa):</h4>
+                        <p class="text-sm text-gray-700">Desenhe miniaturas (quadros) que mostrem apenas os **momentos-chave** da sua história. Pense nisso como uma história em quadrinhos da sua animação.</p>
+                        <ul class="list-disc list-inside ml-4 text-xs text-gray-600 mt-1">
+                            <li>Quadro 1: Coelhinho parado, olhando.</li>
+                            <li>Quadro 2: Coelhinho correndo.</li>
+                            <li>Quadro 3: Coelhinho tropeçando.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo 3: O Segredo da Movimentação (Desenho Quadro a Quadro) -->
+        <div class="bg-white p-4 rounded-xl shadow-md">
+            <div class="module-header flex justify-between items-center bg-purple-100 p-4 rounded-lg" onclick="toggleModule(3)">
+                <h2 class="text-xl sm:text-2xl font-bold text-purple-700">3. O Coração da Animação: Desenho Frame-a-Frame</h2>
+                <span id="icon-3" class="text-2xl text-purple-700 transition-transform transform">+</span>
+            </div>
+            <div id="content-3" class="module-content">
+                <div class="space-y-4">
+                    
+                    <div class="step-card p-3 my-3">
+                        <span class="step-number">PASSO C</span>
+                        <h4 class="font-bold text-purple-800 mt-2">Quadros por Segundo (FPS):</h4>
+                        <p class="text-sm text-gray-700">Uma animação fluida tem 24 FPS (Quadros por Segundo). Mas para economizar tempo, usamos o método **"Em Dois"**: você desenha 12 quadros diferentes por segundo, e cada desenho fica na tela por 2 frames. Fica ótimo!</p>
+                    </div>
+                    
+                    <div class="step-card p-3 my-3">
+                        <span class="step-number">PASSO D</span>
+                        <h4 class="font-bold text-purple-800 mt-2">A Tabela de Pinos (Alinhamento):</h4>
+                        <p class="text-sm text-gray-700">Se você desenha em papel, precisa de furos em cada folha para que todos os desenhos fiquem no **mesmo lugar** quando você virar as folhas. Sem isso, a animação "pula"! Use uma régua ou furador para fazer furos consistentes em todas as folhas (ou use um *pegbar* se tiver um).</p>
+                    </div>
+
+                    <div class="step-card p-3">
+                        <span class="step-number">PASSO E</span>
+                        <h4 class="font-bold text-purple-800 mt-2">Casca de Cebola (*Onion Skinning*):</h4>
+                        <p class="text-sm text-gray-700">No papel, você coloca uma folha em cima da outra para ver o desenho anterior e o próximo. Isso se chama Casca de Cebola. Garante que o movimento seja suave, sem saltos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo 4: Digitalização e Colorização -->
+        <div class="bg-white p-4 rounded-xl shadow-md">
+            <div class="module-header flex justify-between items-center bg-purple-100 p-4 rounded-lg" onclick="toggleModule(4)">
+                <h2 class="text-xl sm:text-2xl font-bold text-purple-700">4. Do Papel ao Pixel: Digitalização e Cor</h2>
+                <span id="icon-4" class="text-2xl text-purple-700 transition-transform transform">+</span>
+            </div>
+            <div id="content-4" class="module-content">
+                <div class="space-y-4">
+                    
+                    <div class="step-card p-3 my-3">
+                        <span class="step-number">PASSO F</span>
+                        <h4 class="font-bold text-purple-800 mt-2">Preparação do Desenho:</h4>
+                        <p class="text-sm text-gray-700">Use uma **caneta preta forte** (ou um lápis bem escuro) para o traço final. Apague todas as linhas guias de lápis antes de escanear!</p>
+                    </div>
+
+                    <div class="step-card p-3 my-3">
+                        <span class="step-number">PASSO G</span>
+                        <h4 class="font-bold text-purple-800 mt-2">Digitalização:</h4>
+                        <p class="text-sm text-gray-700">Use um scanner e salve a imagem com no mínimo **300 dpi** (Dots Per Inch - Pontos por Polegada). Isso garante que o desenho tenha boa qualidade.</p>
+                    </div>
+
+                    <div class="step-card p-3">
+                        <span class="step-number">PASSO H</span>
+                        <h4 class="font-bold text-purple-800 mt-2">Limpeza e Coloração Digital:</h4>
+                        <p class="text-sm text-gray-700">No software, você vai fazer o **Cleanup** (limpeza) para remover qualquer sujeira do papel e tornar as linhas perfeitas. Depois, use a ferramenta de **Balde de Tinta** para preencher as áreas com as cores do seu personagem.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo 5: Software Gratuito e Finalização -->
+        <div class="bg-white p-4 rounded-xl shadow-md">
+            <div class="module-header flex justify-between items-center bg-purple-100 p-4 rounded-lg" onclick="toggleModule(5)">
+                <h2 class="text-xl sm:text-2xl font-bold text-purple-700">5. A Festa Final: Software e Exportação</h2>
+                <span id="icon-5" class="text-2xl text-purple-700 transition-transform transform">+</span>
+            </div>
+            <div id="content-5" class="module-content">
+                <div class="space-y-4">
+                    
+                    <h3 class="font-semibold text-lg text-purple-600 mt-2">Softwares Gratuitos Para Você Começar:</h3>
+                    <ul class="list-disc list-inside ml-4 space-y-2 text-sm text-gray-700">
+                        <li>**OpenToonz:** É um software profissional, usado até pelo Studio Ghibli. Ótimo para digitalização e fluxo de trabalho tradicional. É bem completo, mas leva tempo para aprender.</li>
+                        <li>**Krita:** Um excelente programa de desenho digital que também tem ferramentas de animação *frame-by-frame* (com Casca de Cebola). Mais fácil de começar.</li>
+                    </ul>
+
+                    <div class="step-card p-3 my-3">
+                        <span class="step-number">PASSO I</span>
+                        <h4 class="font-bold text-purple-800 mt-2">Montagem e Composição:</h4>
+                        <p class="text-sm text-gray-700">Coloque todos os seus quadros na linha do tempo (*timeline*). Adicione um **fundo estático** atrás do seu personagem. Adicione também a trilha sonora e os efeitos de som.</p>
+                    </div>
+
+                    <div class="step-card p-3">
+                        <span class="step-number">PASSO J</span>
+                        <h4 class="font-bold text-purple-800 mt-2">Exportar o Vídeo:</h4>
+                        <p class="text-sm text-gray-700">Salve seu trabalho final em formato de vídeo (como **MP4**) com a taxa de 24 FPS para garantir que a movimentação fique suave e pronta para o YouTube ou para compartilhar!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="text-center text-gray-500 text-sm mt-8 pt-4 border-t border-purple-200">
+            <p>Pronto para desenhar seu primeiro quadro? Divirta-se!</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Função JavaScript para controlar a interatividade (Abrir/Fechar Módulos)
+        function toggleModule(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+
+            // Fecha todos os outros módulos (comportamento de acordeão)
+            for (let i = 1; i <= 5; i++) {
+                if (i !== id) {
+                    document.getElementById(`content-${i}`).classList.remove('active');
+                    document.getElementById(`icon-${i}`).classList.remove('rotate-45');
+                }
+            }
+
+            // Abre ou fecha o módulo clicado
+            content.classList.toggle('active');
+            icon.classList.toggle('rotate-45'); // Gira o ícone para indicar que está aberto
+        }
+    </script>
+
+</body>
+</html>
